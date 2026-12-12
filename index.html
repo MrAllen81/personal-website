@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tyler Allen's Personal Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Everything is scoped under .wiz so it won't fight your style.css */
+  .wiz {
+    --ink: #08080d;
+    --panel: #12101c;
+    --red: #ff2d55;
+    --cyan: #19e3ff;
+    --purple: #8a2cff;
+    --yellow: #ffd23f;
+    --paper: #f5f1ea;
+    --muted: #a7a3c0;
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 85% 0%, rgba(138, 44, 255, .55) 0%, transparent 50%),
+      radial-gradient(ellipse at 0% 100%, rgba(255, 45, 85, .35) 0%, transparent 50%),
+      var(--ink);
+    color: var(--paper);
+    font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .wiz *, .wiz *::before, .wiz *::after { box-sizing: border-box; }
+
+  /* corner web + skyline (original artwork, drawn in SVG) */
+  .wiz .web { position: fixed; top: 0; right: 0; width: min(46vw, 420px); pointer-events: none; z-index: 0; opacity: .5; }
+  .wiz .city { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 22vh; min-height: 120px; pointer-events: none; z-index: 0; }
+
+  .wiz .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+
+  /* nav */
+  .wiz .nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 52px; }
+  .wiz .pill {
+    font: 600 .85rem "JetBrains Mono", monospace;
+    text-decoration: none; padding: 9px 20px; border-radius: 4px;
+    border: 2px solid var(--paper); transform: skewX(-10deg);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .wiz .pill-black { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--purple); }
+  .wiz .pill-orange { background: var(--red); color: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  .wiz .pill.current { box-shadow: 4px 4px 0 var(--cyan); }
+  .wiz .pill:hover { transform: skewX(-10deg) translate(-2px, -2px); }
+  .wiz a:focus-visible, .wiz button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+  /* hero */
+  .wiz .hero-title {
+    font-family: "Anton", Impact, sans-serif; font-weight: 400;
+    font-size: clamp(3.4rem, 12vw, 7.4rem); line-height: .95; margin: 0 0 28px;
+    letter-spacing: .01em; text-align: center; text-transform: uppercase;
+    color: var(--paper);
+    text-shadow: 4px 0 0 var(--red), -4px 0 0 var(--cyan);
+    transform: rotate(-2deg);
+    animation: glitch .7s steps(2) 1;
+  }
+  @keyframes glitch {
+    0%   { text-shadow: 14px 0 0 var(--red), -14px 0 0 var(--cyan); transform: rotate(-2deg) skewX(12deg); }
+    40%  { text-shadow: -9px 3px 0 var(--red), 9px -3px 0 var(--cyan); transform: rotate(-2deg) skewX(-8deg); }
+    100% { text-shadow: 4px 0 0 var(--red), -4px 0 0 var(--cyan); transform: rotate(-2deg); }
+  }
+  .wiz .hero-sub {
+    max-width: 52ch; margin: 0 auto 44px; text-align: center;
+    color: var(--muted); font-size: 1rem; line-height: 1.6;
+  }
+
+  /* the terminal, as a comic panel */
+  .wiz .terminal {
+    max-width: 700px; margin: 0 auto 64px;
+    background: var(--panel); border: 3px solid var(--paper); border-radius: 4px;
+    box-shadow: 10px 10px 0 var(--red), 10px 10px 0 3px var(--ink);
+    transform: rotate(.6deg);
+    overflow: hidden; cursor: text; transition: border-color .2s ease;
+  }
+  .wiz .terminal:focus-within { border-color: var(--cyan); }
+  .wiz .term-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--red); color: #fff; }
+  .wiz .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); }
+  .wiz .dot:nth-child(2) { background: var(--yellow); }
+  .wiz .dot:nth-child(3) { background: var(--cyan); }
+  .wiz .term-title { margin-left: 8px; font-size: .78rem; font-weight: 600; }
+  .wiz .term-body {
+    padding: 20px 22px 24px; font-size: .92rem; line-height: 1.8;
+    min-height: 232px; max-height: 420px; overflow-y: auto;
+  }
+  .wiz .prompt { color: var(--red); }
+  .wiz .cmd { color: var(--paper); }
+  .wiz .out { color: var(--muted); display: block; margin-bottom: 6px; overflow-wrap: anywhere; }
+  .wiz .out b { color: var(--yellow); font-weight: 600; }
+  .wiz .out.err { color: #ff9bb0; }
+  .wiz .out.hint { color: var(--cyan); }
+  .wiz .out kbd { font: inherit; color: var(--paper); background: #2a2244; padding: 0 6px; border-radius: 3px; }
+  .wiz .cursor {
+    display: inline-block; width: 9px; height: 1.05em; background: var(--red);
+    vertical-align: text-bottom; animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .wiz .live { display: flex; align-items: baseline; gap: 0; }
+  .wiz .tin {
+    flex: 1; min-width: 0; background: transparent; border: 0; outline: none; padding: 0;
+    color: var(--paper); font: inherit; caret-color: var(--red);
+  }
+
+  .wiz .files { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .wiz .file { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+  .wiz .file:hover { color: var(--red); }
+
+  /* resume tab, tucked up under the terminal */
+  .wiz .resume-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: -36px 0 0; }
+
+  .wiz .foot { text-align: center; margin-top: 56px; margin-bottom: 14vh; font-size: .78rem; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wiz .hero-title { animation: none; }
+    .wiz .cursor { animation: none; }
+    .wiz .pill, .wiz .terminal { transition: none; }
+  }
+</style>
+</head>
+<body class="wiz">
+
+  <!-- corner web -->
+  <svg class="web" viewBox="0 0 400 400" fill="none" stroke="#f5f1ea" stroke-width="1.5" aria-hidden="true">
+    <path d="M400 0 L0 0 M400 0 L0 90 M400 0 L0 200 M400 0 L90 400 M400 0 L200 400 M400 0 L400 400"/>
+    <path d="M330 0 Q300 70 400 70 M250 0 Q215 140 400 140 M170 0 Q130 215 400 215 M90 0 Q50 300 400 295"/>
+  </svg>
+
+  <!-- skyline -->
+  <svg class="city" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="960" cy="70" r="46" fill="#ff2d55" opacity=".85"/>
+    <path fill="#0b0716" d="M0 200 V130 H40 V90 H90 V140 H130 V60 H170 V120 H230 V80 H280 V150 H330 V100 H370 V40 H395 V100 H440 V135 H500 V70 H560 V125 H610 V95 H660 V150 H720 V55 H765 V115 H820 V85 H880 V140 H930 V105 H990 V65 H1040 V130 H1100 V90 H1150 V120 H1200 V200Z"/>
+    <g fill="#ffd23f" opacity=".8">
+      <rect x="140" y="75" width="6" height="8"/><rect x="152" y="95" width="6" height="8"/>
+      <rect x="380" y="55" width="5" height="8"/><rect x="735" y="72" width="6" height="8"/>
+      <rect x="748" y="92" width="6" height="8"/><rect x="1052" y="82" width="6" height="8"/>
+    </g>
+  </svg>
+
+  <div class="wrap">
+    <nav class="nav">
+      <a href="index.html" class="pill pill-black current">home</a>
+      <a href="background.html" class="pill pill-orange">Background</a>
+      <a href="current projects.html" class="pill pill-black">Personal Projects</a>
+    </nav>
+
+    <header>
+      <h1 class="hero-title">Tyler Allen</h1>
+      <p class="hero-sub">Cybersecurity Major (IT Minor) at Marist University. 
+        I've explored several projects including a home server to optimize my workflow and secure all devices on my home network, 
+        a mac malware analysis research project, 
+        and a sandbox environment for ethical hacking.</p>
+    </header>
+
+    <section class="terminal" id="terminal" aria-label="Interactive terminal">
+      <div class="term-bar" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="term-title">tyler@earth-1610: ~/multiverse</span>
+      </div>
+      <div class="term-body" id="term" aria-live="polite">
+        <noscript>
+          <span class="out"><b>Tyler Allen</b>, a technophile, host of BoxesandElbows</span>
+          <span class="out"><b>Marist University</b>, B.S. in Cybersecurity, Aug 2023 to May 2027</span>
+          <span class="out"><a class="file" href="background.html">background.html</a> &nbsp; <a class="file" href="current projects.html">current projects.html</a></span>
+        </noscript>
+      </div>
+    </section>
+
+    <div class="resume-row">
+      <a href="Tech_Resume.pdf" download="Tyler_Allen_Resume.pdf" class="pill pill-orange">&darr; resume.pdf</a>
+      <a href="https://www.linkedin.com/in/tyler-allen18/" target="_blank" rel="noopener noreferrer" class="pill pill-black">LinkedIn</a>
+    </div>
+
+    <p class="foot">By:Tyler Allen.</p>
+  </div>
+
+<script>
+  (function () {
+    var term = document.getElementById("term");
+    var box = document.getElementById("terminal");
+
+    // ---- the "filesystem" -------------------------------------------------
+    var FILES = [
+      { name: "index.html", keys: ["index", "home"], home: true },
+      { name: "background.html", keys: ["background"] },
+      { name: "current projects.html", keys: ["current-projects", "projects", "personal-projects", "current"] }
+    ];
+    var COMMANDS = ["help", "ls", "cat", "clear", "whoami", "resume"];
+
+    var RESUME_FILE = "Tech_Resume.pdf";
+    var RESUME_NAME = "Tech_Resume.pdf";
+
+    var script = [
+      { cmd: "whoami", out: "<b>Tyler Allen</b>, a technophile, host of BoxesandElbows" },
+      { cmd: "cat skills.txt", out: "<b>Technology</b>, <b>data analytics</b>, <b>sports media and analysis</b>" },
+      { cmd: "ls ./education", out: "<b>Marist University</b>  <b>Bachelor of Science in Cybersecurity</b> <b>FROM: AUGUST 2023 TO: MAY 2027</b>" }
+    ];
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    term.innerHTML = "";
+
+    // ---- helpers ----------------------------------------------------------
+    var liveRow = null, input = null, history = [], hIdx = 0;
+
+    function esc(s) {
+      return s.replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function put(html, cls) {
+      var el = document.createElement("span");
+      el.className = "out" + (cls ? " " + cls : "");
+      el.innerHTML = html;
+      term.insertBefore(el, liveRow);
+      term.scrollTop = term.scrollHeight;
+      return el;
+    }
+    function echo(text) {
+      var d = document.createElement("div");
+      d.innerHTML = '<span class="prompt">$ </span><span class="cmd">' + esc(text) + "</span>";
+      term.insertBefore(d, liveRow);
+    }
+    function href(f) { return encodeURI(f.name); }
+    function find(arg) {
+      var k = arg.toLowerCase().replace(/["']/g, "").trim()
+        .replace(/\.html$/, "").replace(/[\s_]+/g, "-");
+      for (var i = 0; i < FILES.length; i++) {
+        if (FILES[i].keys.indexOf(k) !== -1) return FILES[i];
+      }
+      return null;
+    }
+    function downloadResume() {
+      var a = document.createElement("a");
+      a.href = RESUME_FILE;
+      a.download = RESUME_NAME;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    // ---- commands ---------------------------------------------------------
+    function run(raw) {
+      var line = raw.trim();
+      if (!line) return;
+      var parts = line.split(/\s+/), cmd = parts[0].toLowerCase(), arg = parts.slice(1).join(" ");
+
+      if (cmd === "ls") {
+        var html = FILES.map(function (f) {
+          return '<a class="file" href="' + href(f) + '">' + esc(f.name) + "</a>";
+        }).join("");
+        put(html, "files");
+        put('pick one, ex: <kbd>cat background.html</kbd>', "hint");
+      } else if (cmd === "cat") {
+        if (!arg) { put("cat: missing file. try <kbd>ls</kbd> first", "err"); return; }
+        var f = find(arg);
+        if (!f) { put("cat: " + esc(arg) + ": No such file or directory", "err"); return; }
+        if (f.home) { put("you're already home. nice try, web-head."); return; }
+        put("swinging to <b>" + esc(f.name) + "</b> ...");
+        setTimeout(function () { window.location.href = href(f); }, 600);
+      } else if (cmd === "clear") {
+        while (term.firstChild !== liveRow) term.removeChild(term.firstChild);
+      } else if (cmd === "whoami") {
+        put(script[0].out);
+      } else if (cmd === "resume") {
+        put("fetching <b>resume.pdf</b> ...");
+        downloadResume();
+      } else if (cmd === "help") {
+        put("<b>ls</b> list pages &nbsp; <b>cat &lt;file&gt;</b> open a page &nbsp; <b>resume</b> download my resume &nbsp; <b>clear</b> tidy up &nbsp; <b>whoami</b> who's this");
+      } else if (cmd === "sudo") {
+        put("nice try. this multiverse runs without root.", "err");
+      } else {
+        put("web not found: " + esc(cmd) + ". try <kbd>help</kbd>", "err");
+      }
+    }
+
+    function complete() {
+      var v = input.value, m = v.match(/^(\S*)(\s+)?(.*)$/);
+      var first = m[1], hasSpace = !!m[2], rest = m[3] || "";
+      var pool, prefix, base;
+      if (!hasSpace) { pool = COMMANDS; prefix = first.toLowerCase(); base = ""; }
+      else if (first.toLowerCase() === "cat") {
+        pool = FILES.map(function (f) { return f.name; });
+        prefix = rest.toLowerCase(); base = first + " ";
+      } else return;
+      var hits = pool.filter(function (p) { return p.toLowerCase().indexOf(prefix) === 0; });
+      if (hits.length === 1) input.value = base + hits[0];
+    }
+
+    // ---- live shell -------------------------------------------------------
+    function startShell() {
+      liveRow = document.createElement("div");
+      liveRow.className = "live";
+      liveRow.innerHTML = '<span class="prompt">$&nbsp;</span>';
+      input = document.createElement("input");
+      input.className = "tin"; input.type = "text";
+      input.setAttribute("spellcheck", "false");
+      input.setAttribute("autocomplete", "off");
+      input.setAttribute("autocapitalize", "off");
+      input.setAttribute("autocorrect", "off");
+      input.setAttribute("aria-label", "Terminal input. Type ls and press Enter.");
+      liveRow.appendChild(input);
+      term.appendChild(liveRow);
+
+      put("type <kbd>ls</kbd> and press Enter to look around", "hint");
+
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          var v = input.value;
+          echo(v);
+          if (v.trim()) { history.push(v); }
+          hIdx = history.length;
+          input.value = "";
+          run(v);
+          term.scrollTop = term.scrollHeight;
+        } else if (e.key === "Tab") {
+          e.preventDefault(); complete();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (hIdx > 0) input.value = history[--hIdx];
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (hIdx < history.length - 1) input.value = history[++hIdx];
+          else { hIdx = history.length; input.value = ""; }
+        } else if (e.key === "l" && e.ctrlKey) {
+          e.preventDefault(); run("clear");
+        }
+      });
+      box.addEventListener("click", function (e) {
+        if (e.target.tagName !== "A" && !window.getSelection().toString()) input.focus();
+      });
+      if (!reduce) input.focus({ preventScroll: true });
+    }
+
+    // ---- intro typing, then hand over to the visitor ----------------------
+    function introLine(item) {
+      var d = document.createElement("div");
+      d.innerHTML = '<span class="prompt">$ </span><span class="cmd"></span>';
+      term.appendChild(d);
+      var out = document.createElement("span");
+      out.className = "out";
+      out.innerHTML = item.out;
+      return { row: d, cmdEl: d.querySelector(".cmd"), out: out };
+    }
+
+    if (reduce) {
+      script.forEach(function (item) {
+        var l = introLine(item); l.cmdEl.textContent = item.cmd; term.appendChild(l.out);
+      });
+      startShell();
+    } else {
+      var cursor = document.createElement("span");
+      cursor.className = "cursor";
+      var i = 0;
+      var next = function () {
+        if (i >= script.length) { cursor.remove(); startShell(); return; }
+        var item = script[i++], l = introLine(item), n = 0;
+        l.row.appendChild(cursor);
+        (function type() {
+          if (n <= item.cmd.length) {
+            l.cmdEl.textContent = item.cmd.slice(0, n++);
+            setTimeout(type, 55);
+          } else {
+            cursor.remove();
+            setTimeout(function () { term.appendChild(l.out); setTimeout(next, 450); }, 250);
+          }
+        })();
+      };
+      next();
+    }
+  })();
+</script>
+</body>
+</html>

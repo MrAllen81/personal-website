@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Background | Tyler Allen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .wiz {
+    --ink: #08080d;
+    --panel: #12101c;
+    --red: #ff2d55;
+    --cyan: #19e3ff;
+    --purple: #8a2cff;
+    --yellow: #ffd23f;
+    --paper: #f5f1ea;
+    --muted: #a7a3c0;
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 85% 0%, rgba(138, 44, 255, .55) 0%, transparent 50%),
+      radial-gradient(ellipse at 0% 100%, rgba(255, 45, 85, .35) 0%, transparent 50%),
+      var(--ink);
+    color: var(--paper);
+    font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .wiz *, .wiz *::before, .wiz *::after { box-sizing: border-box; }
+
+  /* corner web + skyline (original artwork, drawn in SVG) */
+  .wiz .web { position: fixed; top: 0; right: 0; width: min(46vw, 420px); pointer-events: none; z-index: 0; opacity: .5; }
+  .wiz .city { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 22vh; min-height: 120px; pointer-events: none; z-index: 0; }
+
+  .wiz .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+
+  /* nav */
+  .wiz .nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 52px; }
+  .wiz .pill {
+    font: 600 .85rem "JetBrains Mono", monospace;
+    text-decoration: none; padding: 9px 20px; border-radius: 4px;
+    border: 2px solid var(--paper); transform: skewX(-10deg);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .wiz .pill-black { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--purple); }
+  .wiz .pill-orange { background: var(--red); color: #fff; box-shadow: 4px 4px 0 var(--ink); }
+  .wiz .pill.current { box-shadow: 4px 4px 0 var(--cyan); }
+  .wiz .pill:hover { transform: skewX(-10deg) translate(-2px, -2px); }
+  .wiz a:focus-visible, .wiz button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+  /* hero */
+  .wiz .hero-title {
+    font-family: "Anton", Impact, sans-serif; font-weight: 400;
+    font-size: clamp(3rem, 10vw, 6rem); line-height: .95; margin: 0 0 28px;
+    letter-spacing: .01em; text-align: center; text-transform: uppercase;
+    color: var(--paper);
+    text-shadow: 4px 0 0 var(--red), -4px 0 0 var(--cyan);
+    transform: rotate(-2deg);
+    animation: glitch .7s steps(2) 1;
+  }
+  @keyframes glitch {
+    0%   { text-shadow: 14px 0 0 var(--red), -14px 0 0 var(--cyan); transform: rotate(-2deg) skewX(12deg); }
+    40%  { text-shadow: -9px 3px 0 var(--red), 9px -3px 0 var(--cyan); transform: rotate(-2deg) skewX(-8deg); }
+    100% { text-shadow: 4px 0 0 var(--red), -4px 0 0 var(--cyan); transform: rotate(-2deg); }
+  }
+  .wiz .hero-sub {
+    max-width: 52ch; margin: 0 auto 44px; text-align: center;
+    color: var(--muted); font-size: 1rem; line-height: 1.6;
+  }
+
+  /* layout: photo + menu */
+  .wiz .about { display: grid; grid-template-columns: 280px 1fr; gap: 36px; align-items: start; }
+  @media (max-width: 760px) { .wiz .about { grid-template-columns: 1fr; } }
+
+  /* photo frame, as a comic panel */
+  .wiz .portrait {
+    border: 3px solid var(--paper); border-radius: 4px; overflow: hidden;
+    background: var(--panel);
+    box-shadow: 8px 8px 0 var(--purple), 8px 8px 0 3px var(--ink);
+    transform: rotate(-1.2deg);
+    max-width: 320px; width: 100%; margin: 0 auto;
+  }
+  .wiz .portrait .frame { aspect-ratio: 4 / 5; position: relative; display: grid; place-items: center; }
+  .wiz .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .wiz .portrait .ph { color: var(--muted); font-size: .8rem; text-align: center; padding: 20px; line-height: 1.6; }
+  .wiz .portrait .ph b { display: block; font: 400 3.4rem "Anton", sans-serif; color: var(--red); margin-bottom: 6px; }
+  .wiz .portrait figcaption { padding: 10px 14px; font-size: .75rem; font-weight: 600; color: #fff; background: var(--red); }
+
+  /* tabbed panel */
+  .wiz .panel {
+    background: var(--panel); border: 3px solid var(--paper); border-radius: 4px; overflow: hidden;
+    box-shadow: 10px 10px 0 var(--red), 10px 10px 0 3px var(--ink);
+  }
+  .wiz .term-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--red); color: #fff; }
+  .wiz .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); }
+  .wiz .dot:nth-child(2) { background: var(--yellow); }
+  .wiz .dot:nth-child(3) { background: var(--cyan); }
+  .wiz .term-title { margin-left: 8px; font-size: .78rem; font-weight: 600; }
+
+  .wiz .group-label { font-family: "Permanent Marker", cursive; font-size: 1rem; color: var(--cyan); margin: 0 0 8px; }
+  .wiz .tabs-wrap { padding: 16px 18px 6px; border-bottom: 2px solid #2a2244; }
+  .wiz .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .wiz .tab {
+    font: 600 .78rem "JetBrains Mono", monospace; padding: 7px 14px; border-radius: 4px;
+    background: var(--ink); color: var(--paper); border: 2px solid var(--paper); cursor: pointer;
+    transform: skewX(-10deg); box-shadow: 3px 3px 0 var(--purple);
+    transition: transform .15s ease;
+  }
+  .wiz .tab:hover { transform: skewX(-10deg) translate(-2px, -2px); }
+  .wiz .tab[aria-selected="true"] { background: var(--red); color: #fff; box-shadow: 3px 3px 0 var(--ink); }
+  .wiz .tab.hobby[aria-selected="true"] { background: var(--cyan); color: #04141a; }
+
+  .wiz .content { padding: 22px 24px 26px; min-height: 260px; font-size: .92rem; line-height: 1.8; }
+  .wiz .content[hidden] { display: none; }
+  .wiz .content h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; font-size: 1.9rem; margin: 0 0 4px; }
+  .wiz .content .meta { color: var(--cyan); font-size: .8rem; margin: 0 0 14px; }
+  .wiz .content p { color: var(--muted); margin: 0 0 12px; }
+  .wiz .content ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .wiz .content li { margin-bottom: 6px; }
+  .wiz .content li::marker { color: var(--red); }
+  .wiz .content b { color: var(--yellow); font-weight: 600; }
+  .wiz .content a { color: var(--cyan); text-underline-offset: 3px; }
+  .wiz .content a:hover { color: var(--red); }
+  .wiz .prompt { color: var(--red); }
+
+  /* photo gallery: three comic panels */
+  .wiz .gallery-title {
+    font-family: "Permanent Marker", cursive; font-size: clamp(1.4rem, 4vw, 2rem);
+    color: var(--paper); text-align: center; margin: 72px 0 28px; transform: rotate(-1.5deg);
+  }
+  .wiz .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; }
+  @media (max-width: 760px) { .wiz .gallery { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; } }
+  .wiz .shot {
+    margin: 0; background: var(--panel); border: 3px solid var(--paper); border-radius: 4px; overflow: hidden;
+    box-shadow: 8px 8px 0 var(--purple), 8px 8px 0 3px var(--ink);
+  }
+  .wiz .shot:nth-child(1) { transform: rotate(-1.5deg); }
+  .wiz .shot:nth-child(2) { transform: rotate(1deg); box-shadow: 8px 8px 0 var(--red), 8px 8px 0 3px var(--ink); }
+  .wiz .shot:nth-child(3) { transform: rotate(-.8deg); box-shadow: 8px 8px 0 var(--cyan), 8px 8px 0 3px var(--ink); }
+  .wiz .shot img { display: block; width: 100%; height: auto; }
+  .wiz .shot figcaption { padding: 9px 12px; font-size: .75rem; font-weight: 600; color: #fff; background: var(--ink); border-top: 3px solid var(--paper); }
+
+  /* scattered stickers (sit in the side gutters, behind the content) */
+  .wiz .sticker {
+    position: absolute; z-index: 0; height: auto; pointer-events: none;
+    filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(6px 7px 0 rgba(0, 0, 0, .55));
+  }
+  .wiz .st-miles   { width: clamp(130px, 13vw, 200px); left: 2%;  top: 13%; transform: rotate(-8deg); }
+  .wiz .st-knicks  { width: clamp(90px, 9vw, 140px);   right: 3%; top: 31%; transform: rotate(7deg); }
+  .wiz .st-yankees { width: clamp(90px, 9vw, 140px);   left: 3%;  top: 52%; transform: rotate(6deg); }
+  .wiz .st-homelab { width: clamp(130px, 13vw, 200px); right: 2%; top: 66%; transform: rotate(-6deg); }
+  @media (max-width: 1100px) { .wiz .sticker { opacity: .3; } }
+  @media (max-width: 640px)  { .wiz .sticker { display: none; } }
+
+  .wiz .foot { text-align: center; margin-top: 56px; margin-bottom: 14vh; font-size: .78rem; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wiz .hero-title { animation: none; }
+    .wiz .pill, .wiz .tab { transition: none; }
+  }
+</style>
+</head>
+<body class="wiz">
+  <!-- corner web -->
+  <svg class="web" viewBox="0 0 400 400" fill="none" stroke="#f5f1ea" stroke-width="1.5" aria-hidden="true">
+    <path d="M400 0 L0 0 M400 0 L0 90 M400 0 L0 200 M400 0 L90 400 M400 0 L200 400 M400 0 L400 400"/>
+    <path d="M330 0 Q300 70 400 70 M250 0 Q215 140 400 140 M170 0 Q130 215 400 215 M90 0 Q50 300 400 295"/>
+  </svg>
+
+  <!-- skyline -->
+  <svg class="city" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="960" cy="70" r="46" fill="#ff2d55" opacity=".85"/>
+    <path fill="#0b0716" d="M0 200 V130 H40 V90 H90 V140 H130 V60 H170 V120 H230 V80 H280 V150 H330 V100 H370 V40 H395 V100 H440 V135 H500 V70 H560 V125 H610 V95 H660 V150 H720 V55 H765 V115 H820 V85 H880 V140 H930 V105 H990 V65 H1040 V130 H1100 V90 H1150 V120 H1200 V200Z"/>
+    <g fill="#ffd23f" opacity=".8">
+      <rect x="140" y="75" width="6" height="8"/><rect x="152" y="95" width="6" height="8"/>
+      <rect x="380" y="55" width="5" height="8"/><rect x="735" y="72" width="6" height="8"/>
+      <rect x="748" y="92" width="6" height="8"/><rect x="1052" y="82" width="6" height="8"/>
+    </g>
+  </svg>
+
+  <!-- stickers: files live in the images folder -->
+  <img class="sticker st-miles" src="images/miles%20morales.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
+  <img class="sticker st-knicks" src="images/knicks%20logo.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
+  <img class="sticker st-yankees" src="images/Yankees%20logo.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
+  <img class="sticker st-homelab" src="images/homelab.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
+
+  <div class="wrap">
+    <nav class="nav">
+      <a href="index.html" class="pill pill-black">home</a>
+      <a href="background.html" class="pill pill-orange current">Background</a>
+      <a href="current projects.html" class="pill pill-black">Personal Projects</a>
+    </nav>
+
+    <header>
+      <h1 class="hero-title">Background</h1>
+      <p class="hero-sub">I have many hobbies and interests. I have also worked on lots of projects, here is a little insight into who I am.</p>
+    </header>
+
+    <div class="about">
+      <!-- PHOTO: your file is me.JPG (capital letters), so the name below matches it exactly -->
+      <figure class="portrait" style="margin:0 auto;">
+        <div class="frame">
+          <div class="ph" id="ph"><b>TA</b>Photo goes here.<br>Save an image as <code>me.JPG</code><br>next to this file.</div>
+          <img src="me.JPG" alt="Tyler Allen" onerror="this.style.display='none'" onload="document.getElementById('ph').style.display='none'">
+        </div>
+        <figcaption>tyler: ~/about</figcaption>
+      </figure>
+
+      <section class="panel" aria-label="About Tyler">
+        <div class="term-bar" aria-hidden="true">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="term-title">tyler@earth-1610: ~/background</span>
+        </div>
+
+        <div class="tabs-wrap">
+          <p class="group-label">What I do</p>
+          <div class="tabs" role="tablist" aria-label="What I do">
+            <button class="tab" role="tab" id="t-cyber" aria-controls="p-cyber" aria-selected="true">Cybersecurity</button>
+            <button class="tab" role="tab" id="t-data" aria-controls="p-data" aria-selected="false" tabindex="-1">Data &amp; Marketing</button>
+            <button class="tab" role="tab" id="t-media" aria-controls="p-media" aria-selected="false" tabindex="-1">Sports Media</button>
+          </div>
+          <p class="group-label">Hobbies</p>
+          <div class="tabs" role="tablist" aria-label="Hobbies">
+            <button class="tab hobby" role="tab" id="t-music" aria-controls="p-music" aria-selected="false" tabindex="-1">Music</button>
+            <button class="tab hobby" role="tab" id="t-lab" aria-controls="p-lab" aria-selected="false" tabindex="-1">Home Lab</button>
+            <button class="tab hobby" role="tab" id="t-hoops" aria-controls="p-hoops" aria-selected="false" tabindex="-1">Basketball</button>
+          </div>
+        </div>
+
+        <!-- EDIT THE TEXT BELOW -->
+        <div class="content" role="tabpanel" id="p-cyber" aria-labelledby="t-cyber">
+          <h2>Cybersecurity</h2>
+          <p class="meta"><span class="prompt">$ </span>cat education.txt</p>
+          <p>I'm a student at <b>Marist University</b> finishing a B.S. in Cybersecurity with a minor in Information Technology (graduating May 2027).</p>
+          <ul>
+            <li>Network security: intrusion detection, packet analysis, incident reports</li>
+            <li>Malware analysis, including macOS malware research</li>
+            <li>Hands-on labs with Kali, Wireshark and virtual networks</li>
+          </ul>
+        </div>
+
+        <div class="content" role="tabpanel" id="p-data" aria-labelledby="t-data" hidden>
+          <h2>Data &amp; Marketing</h2>
+          <p class="meta"><span class="prompt">$ </span>cat work.txt</p>
+          <p>On campus I have worked in multiple roles:</p>
+          <ul>
+            <li><b>Data Analytics Associate</b> at Marist Poll, working with survey data</li>
+            <li><b>Marketing Assistant</b> at Marist University</li>
+          </ul>
+          <p style="margin-top:12px;">Between the two, I work with lots of data to create meaningful insights.</p>
+        </div>
+
+        <div class="content" role="tabpanel" id="p-media" aria-labelledby="t-media" hidden>
+          <h2>Sports Media</h2>
+          <p class="meta"><span class="prompt">$ </span>cat media.txt</p>
+          <p>One of my main passions is sports media, where I combine my analytical skills with my love for basketball.</p>
+          <ul>
+            <li>Host of <b>Boxes and Elbows</b>, my NBA podcast</li>
+            <li>YouTube channel: <b>MrAllen</b></li>
+            <li>Writing and analysis on players and stats</li>
+          </ul>
+        </div>
+
+        <div class="content" role="tabpanel" id="p-music" aria-labelledby="t-music" hidden>
+          <h2>Music</h2>
+          <p class="meta"><span class="prompt">$ </span>ls ~/music</p>
+          <p>I write and produce music in my free time, including a concept album called <b>Days of the Week</b>.</p>
+        </div>
+
+        <div class="content" role="tabpanel" id="p-lab" aria-labelledby="t-lab" hidden>
+          <h2>Home Lab</h2>
+          <p class="meta"><span class="prompt">$ </span>ssh homelab</p>
+          <p>I tinker with networking and servers at home: pfSense, VLANs, and a growing pile of Linux and Windows machines.</p>
+        </div>
+
+        <div class="content" role="tabpanel" id="p-hoops" aria-labelledby="t-hoops" hidden>
+          <h2>Basketball</h2>
+          <p class="meta"><span class="prompt">$ </span>cat box_score.txt</p>
+          <p>I watch, break down and argue about the NBA constantly. It's where the podcast, the stats projects and half my free time come from.</p>
+        </div>
+      </section>
+    </div>
+
+    <h2 class="gallery-title">Snapshots</h2>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="images/saxophone%20and%20me.png" alt="Tyler with his saxophone" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption>ME AND MY SAXOPHONE</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/zeemee%20awards.png" alt="ZeeMee awards" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption>Marist Marketing ZeeMee Awards</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/DAD%20%2B%20ME.png" alt="Tyler with his dad" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption>Knicks Finals Caption</figcaption>
+      </figure>
+    </div>
+
+    <p class="foot">By:Tyler Allen.</p>
+  </div>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+    var panels = Array.prototype.slice.call(document.querySelectorAll(".content"));
+
+    function show(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.id !== tab.getAttribute("aria-controls");
+      });
+      if (focus) tab.focus();
+      if (history.replaceState) history.replaceState(null, "", "#" + tab.id.replace("t-", ""));
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(t); });
+      t.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+        else if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (n) { e.preventDefault(); show(n, true); }
+      });
+    });
+
+    // open a tab directly via background.html#music
+    var start = document.getElementById("t-" + location.hash.replace("#", ""));
+    if (start) show(start);
+  })();
+</script>
+</body>
+</html>
+
