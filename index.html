@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tyler Allen's Personal Website</title>
+<title>Tyler Allen's Website</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
 <style>
   /* Everything is scoped under .wiz so it won't fight your style.css */
   .wiz {
@@ -35,6 +35,18 @@
   /* corner web + skyline (original artwork, drawn in SVG) */
   .wiz .web { position: fixed; top: 0; right: 0; width: min(46vw, 420px); pointer-events: none; z-index: 0; opacity: .5; }
   .wiz .city { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 22vh; min-height: 120px; pointer-events: none; z-index: 0; }
+
+  /* Hobie, perched in the corner */
+  .wiz .hobie {
+    position: fixed; right: 2vw; bottom: 3vh;
+    width: min(26vw, 280px); height: auto;
+    z-index: 2; pointer-events: none;
+    filter: drop-shadow(5px 5px 0 var(--purple));
+    transform: rotate(4deg);
+  }
+  @media (max-width: 700px) {
+    .wiz .hobie { width: 30vw; opacity: .9; }
+  }
 
   .wiz .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
 
@@ -144,11 +156,14 @@
     </g>
   </svg>
 
+  <!-- Hobie -->
+  <img class="hobie" src="/images/hobie.png" alt="Spider-Punk Hobie Brown shredding on a guitar">
+
   <div class="wrap">
     <nav class="nav">
-      <a href="index.html" class="pill pill-black current">home</a>
-      <a href="background.html" class="pill pill-orange">Background</a>
-      <a href="current projects.html" class="pill pill-black">Personal Projects</a>
+      <a href="/home/" class="pill pill-black current">home</a>
+      <a href="/background/" class="pill pill-orange">Background</a>
+      <a href="/projects/" class="pill pill-black">Projects</a>
     </nav>
 
     <header>
@@ -168,14 +183,15 @@
         <noscript>
           <span class="out"><b>Tyler Allen</b>, a technophile, host of BoxesandElbows</span>
           <span class="out"><b>Marist University</b>, B.S. in Cybersecurity, Aug 2023 to May 2027</span>
-          <span class="out"><a class="file" href="background.html">background</a> &nbsp; <a class="file" href="current projects.html">projects</a></span>
+          <span class="out"><a class="file" href="/background/">background</a> &nbsp; <a class="file" href="/projects/">projects</a></span>
         </noscript>
       </div>
     </section>
 
     <div class="resume-row">
-      <a href="Tech_Resume.pdf" download="Tyler_Allen_Resume.pdf" class="pill pill-orange">Resume (PDF)</a>
+      <a href="/Tech_Resume.pdf" download="Tyler_Allen_Resume.pdf" class="pill pill-orange">Resume (PDF)</a>
       <a href="https://www.linkedin.com/in/tyler-allen18/" target="_blank" rel="noopener noreferrer" class="pill pill-black">LinkedIn</a>
+      <a href="https://github.com/MrAllen81" target="_blank" rel="noopener noreferrer" class="pill pill-orange">GitHub</a>
     </div>
 
     <p class="foot">By:Tyler Allen.</p>
@@ -189,13 +205,13 @@
     // ---- the "filesystem" -------------------------------------------------
     // name = real file (used for links), label = what the terminal shows/accepts
     var FILES = [
-      { name: "index.html", label: "index", keys: ["index", "home"], home: true },
-      { name: "background.html", label: "background", keys: ["background"] },
-      { name: "current projects.html", label: "projects", keys: ["projects", "personal-projects", "current-projects", "current"] }
+      { name: "/home/", label: "home", keys: ["index", "home"], home: true },
+      { name: "/background/", label: "background", keys: ["background"] },
+      { name: "/projects/", label: "projects", keys: ["projects", "personal-projects", "current-projects", "current"] }
     ];
     var COMMANDS = ["help", "ls", "cat", "clear", "whoami", "resume"];
 
-    var RESUME_FILE = "Tech_Resume.pdf";
+    var RESUME_FILE = "/Tech_Resume.pdf";
     var RESUME_NAME = "Tech_Resume.pdf";
 
     var script = [
