@@ -162,19 +162,19 @@
     <section class="terminal" id="terminal" aria-label="Interactive terminal">
       <div class="term-bar" aria-hidden="true">
         <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="term-title">tyler@earth-1610: ~/multiverse</span>
+        <span class="term-title">/tyler</span>
       </div>
       <div class="term-body" id="term" aria-live="polite">
         <noscript>
           <span class="out"><b>Tyler Allen</b>, a technophile, host of BoxesandElbows</span>
           <span class="out"><b>Marist University</b>, B.S. in Cybersecurity, Aug 2023 to May 2027</span>
-          <span class="out"><a class="file" href="background.html">background.html</a> &nbsp; <a class="file" href="current projects.html">current projects.html</a></span>
+          <span class="out"><a class="file" href="background.html">background</a> &nbsp; <a class="file" href="current projects.html">personal projects</a></span>
         </noscript>
       </div>
     </section>
 
     <div class="resume-row">
-      <a href="Tech_Resume.pdf" download="Tyler_Allen_Resume.pdf" class="pill pill-orange">&darr; resume.pdf</a>
+      <a href="Tech_Resume.pdf" download="Tyler_Allen_Resume.pdf" class="pill pill-orange">Resume (PDF)</a>
       <a href="https://www.linkedin.com/in/tyler-allen18/" target="_blank" rel="noopener noreferrer" class="pill pill-black">LinkedIn</a>
     </div>
 
@@ -187,10 +187,11 @@
     var box = document.getElementById("terminal");
 
     // ---- the "filesystem" -------------------------------------------------
+    // name = real file (used for links), label = what the terminal shows/accepts
     var FILES = [
-      { name: "index.html", keys: ["index", "home"], home: true },
-      { name: "background.html", keys: ["background"] },
-      { name: "current projects.html", keys: ["current-projects", "projects", "personal-projects", "current"] }
+      { name: "index.html", label: "index.html", keys: ["index", "home"], home: true },
+      { name: "background.html", label: "background", keys: ["background"] },
+      { name: "current projects.html", label: "personal projects", keys: ["personal-projects", "current-projects", "projects", "current"] }
     ];
     var COMMANDS = ["help", "ls", "cat", "clear", "whoami", "resume"];
 
@@ -252,16 +253,16 @@
 
       if (cmd === "ls") {
         var html = FILES.map(function (f) {
-          return '<a class="file" href="' + href(f) + '">' + esc(f.name) + "</a>";
+          return '<a class="file" href="' + href(f) + '">' + esc(f.label) + "</a>";
         }).join("");
         put(html, "files");
-        put('pick one, ex: <kbd>cat background.html</kbd>', "hint");
+        put('pick one, ex: <kbd>cat background</kbd> or <kbd>cat personal projects</kbd>', "hint");
       } else if (cmd === "cat") {
         if (!arg) { put("cat: missing file. try <kbd>ls</kbd> first", "err"); return; }
         var f = find(arg);
         if (!f) { put("cat: " + esc(arg) + ": No such file or directory", "err"); return; }
         if (f.home) { put("you're already home. nice try, web-head."); return; }
-        put("swinging to <b>" + esc(f.name) + "</b> ...");
+        put("swinging to <b>" + esc(f.label) + "</b> ...");
         setTimeout(function () { window.location.href = href(f); }, 600);
       } else if (cmd === "clear") {
         while (term.firstChild !== liveRow) term.removeChild(term.firstChild);
@@ -285,7 +286,7 @@
       var pool, prefix, base;
       if (!hasSpace) { pool = COMMANDS; prefix = first.toLowerCase(); base = ""; }
       else if (first.toLowerCase() === "cat") {
-        pool = FILES.map(function (f) { return f.name; });
+        pool = FILES.map(function (f) { return f.label; });
         prefix = rest.toLowerCase(); base = first + " ";
       } else return;
       var hits = pool.filter(function (p) { return p.toLowerCase().indexOf(prefix) === 0; });
