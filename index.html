@@ -168,7 +168,7 @@
         <noscript>
           <span class="out"><b>Tyler Allen</b>, a technophile, host of BoxesandElbows</span>
           <span class="out"><b>Marist University</b>, B.S. in Cybersecurity, Aug 2023 to May 2027</span>
-          <span class="out"><a class="file" href="background.html">background</a> &nbsp; <a class="file" href="current projects.html">personal projects</a></span>
+          <span class="out"><a class="file" href="background.html">background</a> &nbsp; <a class="file" href="current projects.html">projects</a></span>
         </noscript>
       </div>
     </section>
@@ -189,9 +189,9 @@
     // ---- the "filesystem" -------------------------------------------------
     // name = real file (used for links), label = what the terminal shows/accepts
     var FILES = [
-      { name: "index.html", label: "index.html", keys: ["index", "home"], home: true },
+      { name: "index.html", label: "index", keys: ["index", "home"], home: true },
       { name: "background.html", label: "background", keys: ["background"] },
-      { name: "current projects.html", label: "personal projects", keys: ["personal-projects", "current-projects", "projects", "current"] }
+      { name: "current projects.html", label: "projects", keys: ["projects", "personal-projects", "current-projects", "current"] }
     ];
     var COMMANDS = ["help", "ls", "cat", "clear", "whoami", "resume"];
 
@@ -256,7 +256,7 @@
           return '<a class="file" href="' + href(f) + '">' + esc(f.label) + "</a>";
         }).join("");
         put(html, "files");
-        put('pick one, ex: <kbd>cat background</kbd> or <kbd>cat personal projects</kbd>', "hint");
+        put('pick one, ex: <kbd>cat background</kbd> or <kbd>cat projects</kbd>', "hint");
       } else if (cmd === "cat") {
         if (!arg) { put("cat: missing file. try <kbd>ls</kbd> first", "err"); return; }
         var f = find(arg);
